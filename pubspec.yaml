@@ -1,6 +1,7 @@
 name: offline_action_queue
 description: A small offline-first action queue for Dart and Flutter. Queue writes while offline, persist them locally, and retry with backoff when you are back online.
 version: 0.1.0
+homepage: https://github.com/k-karthick-raja/offline_sync_queue
 repository: https://github.com/k-karthick-raja/offline_sync_queue
 issue_tracker: https://github.com/k-karthick-raja/offline_sync_queue/issues
 
