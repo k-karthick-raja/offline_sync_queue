@@ -14,6 +14,7 @@ class ProcessResult {
     required this.deadLettered,
   });
 
+  /// Actions that synced successfully in this run.
   final int succeeded;
 
   /// Failed but still pending for a later retry.
@@ -37,8 +38,13 @@ class OfflineActionQueue {
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
+  /// Where queued actions are persisted between restarts.
   final QueueStore store;
+
+  /// Sends one action to your backend; throw to retry it later.
   final ActionHandler handler;
+
+  /// Backoff and max-attempt settings for failed actions.
   final RetryPolicy retryPolicy;
   final DateTime Function() _clock;
 
@@ -171,6 +177,7 @@ class OfflineActionQueue {
     await _save();
   }
 
+  /// Removes every queued and dead-letter action.
   Future<void> clear() async {
     _actions = [];
     await store.clear();

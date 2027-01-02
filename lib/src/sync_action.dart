@@ -17,6 +17,7 @@ class SyncAction {
     this.status = SyncActionStatus.pending,
   });
 
+  /// Unique id, also used as the idempotency key.
   final String id;
 
   /// What the action is, for example `transaction.create`.
@@ -25,6 +26,7 @@ class SyncAction {
   /// JSON-safe data for the action.
   final Map<String, Object?> payload;
 
+  /// When the action was enqueued.
   final DateTime createdAt;
 
   /// How many times processing has failed so far.
@@ -33,13 +35,18 @@ class SyncAction {
   /// Earliest time the action may be tried again. Null means due now.
   final DateTime? nextRetryAt;
 
+  /// Error from the most recent failed attempt, if any.
   final String? lastError;
+
+  /// Whether the action is pending or in the dead-letter list.
   final SyncActionStatus status;
 
+  /// True when the action is pending and its retry time has arrived.
   bool isDue(DateTime now) =>
       status == SyncActionStatus.pending &&
       (nextRetryAt == null || !nextRetryAt!.isAfter(now));
 
+  /// Returns a copy with the given fields replaced.
   SyncAction copyWith({
     int? attempts,
     DateTime? nextRetryAt,
@@ -59,6 +66,7 @@ class SyncAction {
     );
   }
 
+  /// JSON form used by the built-in stores.
   Map<String, Object?> toJson() => {
         'id': id,
         'type': type,
@@ -70,6 +78,7 @@ class SyncAction {
         'status': status.name,
       };
 
+  /// Restores an action saved with [toJson].
   factory SyncAction.fromJson(Map<String, Object?> json) {
     return SyncAction(
       id: json['id']! as String,

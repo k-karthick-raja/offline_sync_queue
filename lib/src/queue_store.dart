@@ -5,8 +5,13 @@ import 'sync_action.dart';
 /// Implement this over the storage your app already uses, or use one of
 /// the built-in stores.
 abstract interface class QueueStore {
+  /// Reads every stored action, oldest first.
   Future<List<SyncAction>> load();
+
+  /// Replaces the stored actions with [actions].
   Future<void> save(List<SyncAction> actions);
+
+  /// Deletes every stored action.
   Future<void> clear();
 }
 

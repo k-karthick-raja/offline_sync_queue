@@ -11,8 +11,13 @@ class RetryPolicy {
 
   /// Failed attempts allowed before an action moves to the dead-letter list.
   final int maxAttempts;
+  /// Wait before the first retry.
   final Duration initialDelay;
+
+  /// Longest wait between retries, however many attempts have failed.
   final Duration maxDelay;
+
+  /// Each retry waits this many times longer than the previous one.
   final double backoffMultiplier;
 
   /// Delay before the next try after [attempts] failures (1-based).

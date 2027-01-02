@@ -10,8 +10,10 @@ import 'sync_action.dart';
 /// target, so a crash mid-write cannot leave a half-written queue.
 /// Not available on the web; implement [QueueStore] there instead.
 class JsonFileQueueStore implements QueueStore {
+  /// Creates a store that keeps the queue in [file] as JSON.
   JsonFileQueueStore(this.file);
 
+  /// File the queue is persisted to.
   final File file;
 
   @override

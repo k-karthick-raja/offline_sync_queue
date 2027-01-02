@@ -8,7 +8,17 @@ Pure Dart, no dependencies. It does not detect connectivity or talk to your
 server — your app decides when to process the queue and how each action is
 sent. That keeps the package simple and easy to test.
 
-## Install
+## Features
+
+- Persist actions before `enqueue` returns, so they survive restarts
+- FIFO processing with exponential backoff and a dead-letter list
+- Idempotent enqueue with your own action id
+- Pluggable storage: JSON file, in-memory, or your own `QueueStore`
+- Pure Dart, zero dependencies — works in Flutter and plain Dart
+
+## Getting started
+
+Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
@@ -73,6 +83,13 @@ In a Flutter app, put the queue file in your app documents directory
 - Connectivity helper for Flutter apps
 - Priority lanes
 - Shared-preferences store for small queues
+
+## Additional information
+
+Issues and feature requests are welcome on the
+[GitHub repository](https://github.com/k-karthick-raja/offline_sync_queue/issues).
+The package does not detect connectivity and does not talk to your server;
+your app decides when to call `process()` and how each action is sent.
 
 ## License
 
